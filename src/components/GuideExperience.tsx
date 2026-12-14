@@ -152,8 +152,7 @@ export function GuideExperience() {
       </main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[#f7fafc]/
-        style={{ boxShadow: "0 -8px 30px rgba(44, 48, 54, 0.06)" }}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-paper shadow-[0_-8px_30px_rgba(44,48,54,0.06)]"
         aria-label="Section navigation"
       >
         <div className="mx-auto flex h-[var(--nav-height)] max-w-xl items-center gap-1 px-2 sm:gap-2 sm:px-3">
