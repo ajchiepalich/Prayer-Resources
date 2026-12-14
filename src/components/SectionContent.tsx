@@ -61,20 +61,20 @@ export function SectionContent({
     <section
       id={section.id}
       data-section-id={section.id}
-      className="scroll-mt-24 px-5 pb-10 pt-8 sm:px-8"
+      className="scroll-mt-20 px-5 pb-8 pt-6 sm:px-8"
       aria-labelledby={`${section.id}-title`}
     >
       <div className="mx-auto w-full max-w-xl">
-        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[var(--brand-deep)]">
-          Section {index + 1} of {total}
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[var(--ink-faint)]">
+          {index + 1} / {total}
         </p>
         <h2
           id={`${section.id}-title`}
-          className="mt-2 font-[family-name:var(--font-display)] text-[2rem] leading-[1.1] tracking-tight text-[var(--ink)] sm:text-[2.35rem]"
+          className="mt-1.5 font-[family-name:var(--font-display)] text-[1.65rem] leading-[1.15] tracking-tight text-[var(--ink)] sm:text-[1.85rem]"
         >
           {section.title}
         </h2>
-        <p className="mt-3 max-w-prose text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 max-w-prose text-[1rem] leading-relaxed text-[var(--ink-muted)]">
           {section.intro}
         </p>
 

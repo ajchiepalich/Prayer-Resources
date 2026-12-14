@@ -15,9 +15,9 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "Leadership Prayer Guide | Church of the Highlands",
+  title: "Leadership Prayer Guide",
   description:
-    "A mobile-friendly Leadership Prayer Guide for praying over national, state, and Highlands church leaders.",
+    "Pray for the leaders who serve our country, our state, and our church.",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
