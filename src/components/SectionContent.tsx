@@ -48,15 +48,7 @@ function Item({ item }: { item: PrayerItem }) {
   return <PairItem item={item} />;
 }
 
-export function SectionContent({
-  section,
-  index,
-  total,
-}: {
-  section: GuideSection;
-  index: number;
-  total: number;
-}) {
+export function SectionContent({ section }: { section: GuideSection }) {
   return (
     <section
       id={section.id}
@@ -65,12 +57,9 @@ export function SectionContent({
       aria-labelledby={`${section.id}-title`}
     >
       <div className="mx-auto w-full max-w-xl">
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[var(--ink-faint)]">
-          {index + 1} / {total}
-        </p>
         <h2
           id={`${section.id}-title`}
-          className="mt-1.5 font-[family-name:var(--font-display)] text-[1.65rem] leading-[1.15] tracking-tight text-[var(--ink)] sm:text-[1.85rem]"
+          className="font-[family-name:var(--font-display)] text-[1.65rem] leading-[1.15] tracking-tight text-[var(--ink)] sm:text-[1.85rem]"
         >
           {section.title}
         </h2>

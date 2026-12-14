@@ -77,19 +77,14 @@ export function GuideExperience() {
 
       <header className="px-5 pb-8 pt-8 sm:px-8 sm:pt-10">
         <div className="mx-auto w-full max-w-xl">
-          <div className="flex items-center gap-2.5">
-            <Image
-              src="/highlands-mark.png"
-              alt=""
-              width={40}
-              height={31}
-              priority
-              className="h-8 w-auto"
-            />
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
-              {brand.name}
-            </p>
-          </div>
+          <Image
+            src="/highlands-mark.png"
+            alt=""
+            width={40}
+            height={31}
+            priority
+            className="h-8 w-auto"
+          />
 
           <h1 className="mt-8 font-[family-name:var(--font-display)] text-[clamp(2rem,8vw,2.75rem)] leading-[1.05] tracking-[-0.02em] text-[var(--ink)]">
             {brand.guideTitle}
@@ -97,24 +92,12 @@ export function GuideExperience() {
           <p className="mt-3 max-w-[34ch] text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
             {brand.tagline}
           </p>
-          <button
-            type="button"
-            onClick={() => goTo(sections[0].id)}
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--brand)] px-4 text-[0.92rem] font-semibold text-white transition hover:bg-[var(--brand-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-deep)]"
-          >
-            Begin praying
-          </button>
         </div>
       </header>
 
       <main>
-        {sections.map((section, index) => (
-          <SectionContent
-            key={section.id}
-            section={section}
-            index={index}
-            total={sections.length}
-          />
+        {sections.map((section) => (
+          <SectionContent key={section.id} section={section} />
         ))}
         <div className="h-6" aria-hidden />
       </main>
@@ -136,7 +119,7 @@ export function GuideExperience() {
 
           <div className="min-w-0 flex-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="flex items-center gap-1 px-0.5">
-              {sections.map((section, i) => {
+              {sections.map((section) => {
                 const active = section.id === activeId;
                 return (
                   <button
@@ -150,7 +133,6 @@ export function GuideExperience() {
                     }`}
                     aria-current={active ? "true" : undefined}
                   >
-                    <span className="mr-1 text-[0.65rem] opacity-70">{i + 1}</span>
                     {section.shortLabel}
                   </button>
                 );
