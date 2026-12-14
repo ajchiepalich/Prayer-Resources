@@ -78,9 +78,33 @@ export function SectionContent({
           {section.intro}
         </p>
 
-        <ul className="mt-7 list-none p-0">{section.items.map((item, i) => (
-          <Item key={`${section.id}-${i}`} item={item} />
-        ))}</ul>
+        {section.id === "state" ? (
+          <>
+            <ul className="mt-7 list-none p-0">
+              {section.items
+                .filter((item) => item.kind === "bullet")
+                .map((item, i) => (
+                  <Item key={`${section.id}-gov-${i}`} item={item} />
+                ))}
+            </ul>
+            <p className="mt-8 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[var(--brand-deep)]">
+              Mayors
+            </p>
+            <ul className="mt-2 list-none p-0">
+              {section.items
+                .filter((item) => item.kind === "pair")
+                .map((item, i) => (
+                  <Item key={`${section.id}-mayor-${i}`} item={item} />
+                ))}
+            </ul>
+          </>
+        ) : (
+          <ul className="mt-7 list-none p-0">
+            {section.items.map((item, i) => (
+              <Item key={`${section.id}-${i}`} item={item} />
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

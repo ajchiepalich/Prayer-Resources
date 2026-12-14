@@ -65,7 +65,7 @@ export function GuideExperience() {
   };
 
   return (
-    <div className="relative min-h-full pb-[calc(var(--nav-height)+1.5rem)]">
+    <div className="relative min-h-full pb-[calc(var(--nav-height)+2.75rem)]">
       <div
         className="fixed inset-x-0 top-0 z-40 h-[var(--progress-height)] bg-[var(--brand-soft)]"
         aria-hidden
@@ -79,21 +79,28 @@ export function GuideExperience() {
       <header className="relative isolate overflow-hidden px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14">
         <Atmosphere />
         <div className="relative mx-auto flex min-h-[78vh] w-full max-w-xl flex-col justify-end">
-          <div className="animate-rise mb-auto flex items-start justify-between gap-4 pt-2">
-            <Image
-              src="/highlands-mark.png"
-              alt="Church of the Highlands"
-              width={72}
-              height={56}
-              priority
-              className="h-14 w-auto"
-            />
-            <p className="max-w-[10rem] text-right text-[0.68rem] font-semibold uppercase leading-snug tracking-[0.16em] text-[var(--brand-deep)]">
-              {brand.name}
-            </p>
+          <div className="animate-rise mb-auto pt-2">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/highlands-mark.png"
+                alt=""
+                width={96}
+                height={74}
+                priority
+                className="h-[4.5rem] w-auto"
+              />
+              <div>
+                <p className="font-[family-name:var(--font-display)] text-[1.35rem] leading-none tracking-tight text-[var(--brand-deep)]">
+                  Highlands
+                </p>
+                <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--ink-faint)]">
+                  Church of the Highlands
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="animate-rise-delay mt-16">
+          <div className="animate-rise-delay mt-14">
             <p className="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[var(--brand-deep)]">
               Prayer Resources
             </p>
@@ -145,23 +152,23 @@ export function GuideExperience() {
       </main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--paper-elevated)] backdrop-blur-md"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[#f7fafc]/
         style={{ boxShadow: "0 -8px 30px rgba(44, 48, 54, 0.06)" }}
         aria-label="Section navigation"
       >
-        <div className="mx-auto flex h-[var(--nav-height)] max-w-xl items-center gap-2 px-3">
+        <div className="mx-auto flex h-[var(--nav-height)] max-w-xl items-center gap-1 px-2 sm:gap-2 sm:px-3">
           <button
             type="button"
             onClick={() => goRelative(-1)}
             disabled={activeIndex <= 0}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
+            className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
             aria-label="Previous section"
           >
             <Chevron direction="left" />
           </button>
 
           <div className="min-w-0 flex-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="flex items-center gap-1.5 px-1">
+            <div className="flex items-center gap-1 px-0.5">
               {sections.map((section, i) => {
                 const active = section.id === activeId;
                 return (
@@ -169,14 +176,14 @@ export function GuideExperience() {
                     key={section.id}
                     type="button"
                     onClick={() => goTo(section.id)}
-                    className={`shrink-0 rounded-md px-3 py-2 text-[0.78rem] font-semibold tracking-wide transition ${
+                    className={`shrink-0 rounded-md px-2.5 py-2.5 text-[0.72rem] font-semibold tracking-wide transition sm:px-3 sm:text-[0.78rem] ${
                       active
                         ? "bg-[var(--brand)] text-white"
                         : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--brand-mist)] hover:text-[var(--ink)]"
                     }`}
                     aria-current={active ? "true" : undefined}
                   >
-                    <span className="mr-1.5 text-[0.68rem] opacity-70">{i + 1}</span>
+                    <span className="mr-1 text-[0.65rem] opacity-70">{i + 1}</span>
                     {section.shortLabel}
                   </button>
                 );
@@ -188,7 +195,7 @@ export function GuideExperience() {
             type="button"
             onClick={() => goRelative(1)}
             disabled={activeIndex >= sections.length - 1}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
+            className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
             aria-label="Next section"
           >
             <Chevron direction="right" />
