@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #5890c8;
+  --brand-deep: #3a6ea5;
+  --brand-soft: #d7e7f6;
+  --brand-mist: #eef5fb;
+  --ink: #2c3036;
+  --ink-muted: #5b636e;
+  --ink-faint: #8a93a0;
+  --paper: #f7fafc;
+  --paper-elevated: rgba(255, 255, 255, 0.78);
+  --line: rgba(58, 110, 165, 0.16);
+  --shadow-soft: 0 12px 40px rgba(58, 110, 165, 0.08);
+  --radius-lg: 1.25rem;
+  --nav-height: 4.5rem;
+  --progress-height: 0.2rem;
+  --font-display: var(--font-syne), "Syne", sans-serif;
+  --font-body: var(--font-figtree), "Figtree", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-mist: var(--brand-mist);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(88, 144, 200, 0.22), transparent 55%),
+    radial-gradient(90% 60% at 100% 20%, rgba(215, 231, 246, 0.7), transparent 45%),
+    radial-gradient(70% 50% at 0% 60%, rgba(238, 245, 251, 0.9), transparent 50%),
+    linear-gradient(180deg, #f4f8fc 0%, var(--paper) 38%, #eef3f8 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(88, 144, 200, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 144, 200, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+  z-index: 0;
+}
+
+#__next,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(88, 144, 200, 0.25);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes progress-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.animate-rise {
+  animation: rise-in 700ms var(--ease-out) both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 800ms var(--ease-out) 120ms both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 900ms var(--ease-out) 220ms both;
+}
+
+.atmosphere-peak {
+  animation: soft-drift 10s ease-in-out infinite;
+}
+
+.progress-fill {
+  transition: width 220ms var(--ease-out);
+  animation: progress-pulse 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-rise-delay-2,
+  .atmosphere-peak,
+  .progress-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
