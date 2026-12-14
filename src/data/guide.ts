@@ -15,7 +15,6 @@ export const brand = {
   name: "Church of the Highlands",
   guideTitle: "Leadership Prayer Guide",
   tagline: "Pray for the leaders who serve our country, our state, and our church.",
-  sourcePdf: "https://assets.highlands.io/21days/leadership-prayer-guide.pdf",
 };
 
 export const sections: GuideSection[] = [

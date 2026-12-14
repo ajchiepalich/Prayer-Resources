@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { Atmosphere } from "@/components/Atmosphere";
 import { SectionContent } from "@/components/SectionContent";
 import { brand, sections } from "@/data/guide";
 
@@ -32,7 +31,7 @@ export function GuideExperience() {
         }
       },
       {
-        rootMargin: "-20% 0px -55% 0px",
+        rootMargin: "-18% 0px -58% 0px",
         threshold: [0.15, 0.35, 0.55],
       },
     );
@@ -65,7 +64,7 @@ export function GuideExperience() {
   };
 
   return (
-    <div className="relative min-h-full pb-[calc(var(--nav-height)+2.75rem)]">
+    <div className="relative min-h-full pb-[calc(var(--nav-height)+2rem)]">
       <div
         className="fixed inset-x-0 top-0 z-40 h-[var(--progress-height)] bg-[var(--brand-soft)]"
         aria-hidden
@@ -76,58 +75,35 @@ export function GuideExperience() {
         />
       </div>
 
-      <header className="relative isolate overflow-hidden px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14">
-        <Atmosphere />
-        <div className="relative mx-auto flex min-h-[78vh] w-full max-w-xl flex-col justify-end">
-          <div className="animate-rise mb-auto pt-2">
-            <div className="flex items-center gap-3">
-              <Image
-                src="/highlands-mark.png"
-                alt=""
-                width={96}
-                height={74}
-                priority
-                className="h-[4.5rem] w-auto"
-              />
-              <div>
-                <p className="font-[family-name:var(--font-display)] text-[1.35rem] leading-none tracking-tight text-[var(--brand-deep)]">
-                  Highlands
-                </p>
-                <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--ink-faint)]">
-                  Church of the Highlands
-                </p>
-              </div>
-            </div>
+      <header className="px-5 pb-8 pt-8 sm:px-8 sm:pt-10">
+        <div className="mx-auto w-full max-w-xl">
+          <div className="flex items-center gap-2.5">
+            <Image
+              src="/highlands-mark.png"
+              alt=""
+              width={40}
+              height={31}
+              priority
+              className="h-8 w-auto"
+            />
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+              {brand.name}
+            </p>
           </div>
 
-          <div className="animate-rise-delay mt-14">
-            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[var(--brand-deep)]">
-              Prayer Resources
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(2.6rem,10vw,4.2rem)] leading-[0.95] tracking-[-0.03em] text-[var(--ink)]">
-              {brand.guideTitle}
-            </h1>
-            <p className="animate-rise-delay-2 mt-5 max-w-[28ch] text-[1.15rem] leading-relaxed text-[var(--ink-muted)]">
-              {brand.tagline}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => goTo(sections[0].id)}
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand)] px-5 text-[0.95rem] font-semibold text-white transition hover:bg-[var(--brand-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-deep)]"
-              >
-                Begin praying
-              </button>
-              <a
-                href={brand.sourcePdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center px-2 text-[0.95rem] font-medium text-[var(--brand-deep)] underline-offset-4 hover:underline"
-              >
-                Original PDF
-              </a>
-            </div>
-          </div>
+          <h1 className="mt-8 font-[family-name:var(--font-display)] text-[clamp(2rem,8vw,2.75rem)] leading-[1.05] tracking-[-0.02em] text-[var(--ink)]">
+            {brand.guideTitle}
+          </h1>
+          <p className="mt-3 max-w-[34ch] text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
+            {brand.tagline}
+          </p>
+          <button
+            type="button"
+            onClick={() => goTo(sections[0].id)}
+            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--brand)] px-4 text-[0.92rem] font-semibold text-white transition hover:bg-[var(--brand-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-deep)]"
+          >
+            Begin praying
+          </button>
         </div>
       </header>
 
@@ -140,22 +116,14 @@ export function GuideExperience() {
             total={sections.length}
           />
         ))}
-
-        <footer className="mx-auto max-w-xl px-5 pb-10 pt-4 text-center sm:px-8">
-          <p className="font-[family-name:var(--font-display)] text-xl text-[var(--ink)]">
-            Keep praying.
-          </p>
-          <p className="mt-2 text-sm text-[var(--ink-muted)]">
-            Adapted from the Highlands Leadership Prayer Guide.
-          </p>
-        </footer>
+        <div className="h-6" aria-hidden />
       </main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-paper shadow-[0_-8px_30px_rgba(44,48,54,0.06)]"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-paper"
         aria-label="Section navigation"
       >
-        <div className="mx-auto flex h-[var(--nav-height)] max-w-xl items-center gap-1 px-2 sm:gap-2 sm:px-3">
+        <div className="mx-auto flex h-[var(--nav-height)] max-w-xl items-center gap-1 px-2 sm:px-3">
           <button
             type="button"
             onClick={() => goRelative(-1)}
@@ -175,7 +143,7 @@ export function GuideExperience() {
                     key={section.id}
                     type="button"
                     onClick={() => goTo(section.id)}
-                    className={`shrink-0 rounded-md px-2.5 py-2.5 text-[0.72rem] font-semibold tracking-wide transition sm:px-3 sm:text-[0.78rem] ${
+                    className={`shrink-0 rounded-md px-2.5 py-2 text-[0.72rem] font-semibold tracking-wide transition sm:px-3 sm:text-[0.78rem] ${
                       active
                         ? "bg-[var(--brand)] text-white"
                         : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--brand-mist)] hover:text-[var(--ink)]"
