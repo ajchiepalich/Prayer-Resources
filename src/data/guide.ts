@@ -12,7 +12,6 @@ export type GuideSection = {
 };
 
 export const brand = {
-  name: "Church of the Highlands",
   guideTitle: "Leadership Prayer Guide",
   tagline: "Pray for the leaders who serve our country, our state, and our church.",
 };
