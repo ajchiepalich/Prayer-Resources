@@ -64,7 +64,7 @@ export function GuideExperience() {
   };
 
   return (
-    <div className="relative min-h-full pb-[calc(var(--nav-height)+2rem)]">
+    <div className="relative min-h-full pb-[calc(var(--nav-height)+var(--space-8))]">
       <div
         className="fixed inset-x-0 top-0 z-40 h-[var(--progress-height)] bg-[var(--brand-soft)]"
         aria-hidden
@@ -75,21 +75,21 @@ export function GuideExperience() {
         />
       </div>
 
-      <header className="px-5 pb-8 pt-8 sm:px-8 sm:pt-10">
-        <div className="mx-auto w-full max-w-xl">
+      <header className="px-[var(--gutter)] pb-[var(--space-6)] pt-[var(--space-8)]">
+        <div className="mx-auto w-full max-w-[var(--measure)]">
           <Image
             src="/highlands-mark.png"
             alt=""
-            width={40}
-            height={31}
+            width={36}
+            height={28}
             priority
-            className="h-8 w-auto"
+            className="h-7 w-auto"
           />
 
-          <h1 className="mt-8 font-[family-name:var(--font-display)] text-[clamp(2rem,8vw,2.75rem)] leading-[1.05] tracking-[-0.02em] text-[var(--ink)]">
+          <h1 className="mt-[var(--space-6)] m-0 font-[family-name:var(--font-display)] text-[length:var(--text-title)] font-semibold leading-[var(--leading-tight)] tracking-[var(--tracking-display)] text-[var(--ink)]">
             {brand.guideTitle}
           </h1>
-          <p className="mt-3 max-w-[34ch] text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-[var(--space-3)] mb-0 max-w-[34ch] text-[length:var(--text-pair)] leading-[var(--leading-body)] text-[var(--ink-muted)]">
             {brand.tagline}
           </p>
         </div>
@@ -99,26 +99,26 @@ export function GuideExperience() {
         {sections.map((section) => (
           <SectionContent key={section.id} section={section} />
         ))}
-        <div className="h-6" aria-hidden />
+        <div className="h-[var(--space-4)]" aria-hidden />
       </main>
 
       <nav
         className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-paper"
         aria-label="Section navigation"
       >
-        <div className="mx-auto flex h-[var(--nav-height)] max-w-xl items-center gap-1 px-2 sm:px-3">
+        <div className="mx-auto flex h-[var(--nav-height)] max-w-[var(--measure)] items-center gap-[var(--space-1)] px-[var(--space-2)] sm:px-[var(--space-3)]">
           <button
             type="button"
             onClick={() => goRelative(-1)}
             disabled={activeIndex <= 0}
-            className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
+            className="inline-flex h-10 w-9 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
             aria-label="Previous section"
           >
             <Chevron direction="left" />
           </button>
 
           <div className="min-w-0 flex-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="flex items-center gap-1 px-0.5">
+            <div className="flex items-center gap-[var(--space-1)]">
               {sections.map((section) => {
                 const active = section.id === activeId;
                 return (
@@ -126,7 +126,7 @@ export function GuideExperience() {
                     key={section.id}
                     type="button"
                     onClick={() => goTo(section.id)}
-                    className={`shrink-0 rounded-md px-2.5 py-2 text-[0.72rem] font-semibold tracking-wide transition sm:px-3 sm:text-[0.78rem] ${
+                    className={`shrink-0 rounded-md px-[var(--space-3)] py-[var(--space-2)] text-[length:var(--text-meta)] font-semibold tracking-[0.01em] transition ${
                       active
                         ? "bg-[var(--brand)] text-white"
                         : "bg-transparent text-[var(--ink-muted)] hover:bg-[var(--brand-mist)] hover:text-[var(--ink)]"
@@ -144,7 +144,7 @@ export function GuideExperience() {
             type="button"
             onClick={() => goRelative(1)}
             disabled={activeIndex >= sections.length - 1}
-            className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
+            className="inline-flex h-10 w-9 shrink-0 items-center justify-center rounded-md text-[var(--ink)] transition enabled:hover:bg-[var(--brand-mist)] disabled:opacity-30"
             aria-label="Next section"
           >
             <Chevron direction="right" />
